@@ -1,0 +1,9 @@
+exclude:
+  - .venv
+  - .vscode
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - tailwind.input.css
+  - README.md

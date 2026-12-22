@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a" id="theme-color">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Offline | Creative Concepts</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme-init.js"></script>
+</head>
+<body class="bg-white dark:bg-slate-900 text-black dark:text-white flex items-center justify-center min-h-screen p-6">
+  <div class="max-w-md text-center">
+    <h1 class="text-6xl font-serif font-bold mb-6">Oops!</h1>
+    <p class="text-xl text-gray-600 mb-8">It seems you're offline. Don't worry, we've saved our portfolio for you to browse even without an internet connection!</p>
+    <div class="flex flex-col gap-4">
+      <a href="index.html#portfolio" class="px-8 py-4 bg-black text-white rounded-full font-bold hover:scale-105 transition">View Cached Portfolio</a>
+      <button id="offline-retry" class="px-8 py-4 border border-black rounded-full font-bold hover:bg-black hover:text-white transition">Try Again</button>
+    </div>
+    <p class="mt-12 text-sm text-gray-400 font-bold uppercase tracking-widest">Creative Concepts</p>
+  </div>
+  <script src="offline.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selected design, content creation, and photography work by Creative Concepts.">
+  <meta name="theme-color" content="#0f172a" id="theme-color">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Selected Work | Creative Concepts</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="tailwind.generated.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme-init.js"></script>
+</head>
+<body class="bg-white text-black transition-colors duration-300 dark:bg-slate-900 dark:text-white">
+  <header class="fixed top-0 left-0 z-40 w-full glass border-b border-gray-100/20">
+    <div class="container mx-auto flex items-center justify-between gap-4 px-6 py-3 md:py-4">
+      <a href="index.html#hero" aria-label="Creative Concepts home" class="shrink-0 transition-transform duration-300 hover:scale-105">
+        <img src="images/motion%20fler%201.png" alt="Creative Concepts" class="site-logo h-12 w-36 object-cover">
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-semibold md:flex" aria-label="Work sections">
+        <a href="index.html#hero" class="whitespace-nowrap hover:text-brand-accent transition-colors">HOME</a>
+        <a href="#our-designs" class="whitespace-nowrap hover:text-brand-accent transition-colors">OUR DESIGNS</a>
+        <a href="#content-creation" aria-label="Content Creation" class="whitespace-nowrap hover:text-brand-accent transition-colors">CONTENT</a>
+        <a href="#photography" class="whitespace-nowrap hover:text-brand-accent transition-colors">PHOTOGRAPHY</a>
+        <a href="#more" class="whitespace-nowrap hover:text-brand-accent transition-colors">MANY MORE</a>
+      </nav>
+
+      <button id="work-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme" class="flex size-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-gray-100 dark:hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">
+        <svg class="size-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        <svg class="hidden size-5 text-yellow-400 dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+      </button>
+    </div>
+
+    <nav class="container mx-auto flex items-center justify-between gap-3 overflow-x-auto px-6 pb-3 text-[10px] font-semibold md:hidden" aria-label="Work sections">
+      <a href="index.html#hero" class="whitespace-nowrap hover:text-brand-accent transition-colors">HOME</a>
+      <a href="#our-designs" class="whitespace-nowrap hover:text-brand-accent transition-colors">OUR DESIGNS</a>
+      <a href="#content-creation" aria-label="Content Creation" class="whitespace-nowrap hover:text-brand-accent transition-colors">CONTENT</a>
+      <a href="#photography" class="whitespace-nowrap hover:text-brand-accent transition-colors">PHOTOGRAPHY</a>
+      <a href="#more" class="whitespace-nowrap hover:text-brand-accent transition-colors">MANY MORE</a>
+    </nav>
+  </header>
+
+  <main id="work" class="work-main scroll-mt-24 px-6 pb-24 pt-32">
+    <div class="container mx-auto max-w-6xl">
+      <p class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">Creative Concepts</p>
+      <h1 class="text-5xl font-serif font-bold tracking-tight sm:text-7xl">Selected Work<span class="text-brand-accent">.</span></h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">A closer look at our visual design, content creation, and photography.</p>
+
+      <div class="mt-16 space-y-20 sm:mt-24 sm:space-y-28">
+        <article id="our-designs" class="scroll-mt-28">
+          <div class="mb-8 max-w-xl">
+            <p class="mb-3 text-xs font-bold uppercase tracking-widest text-brand-accent">Digital Design</p>
+            <h2 class="text-4xl font-serif font-bold sm:text-5xl">Our designs</h2>
+          </div>
+          <div id="design-carousel" role="region" aria-roledescription="slideshow" aria-label="Design slideshow">
+            <div class="design-carousel-stage">
+              <div id="design-carousel-track" class="design-carousel-track"></div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button id="design-next" type="button" title="Next image" aria-label="Show next design" class="flex size-11 items-center justify-center rounded-full border border-gray-300 transition-colors hover:border-brand-accent hover:text-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              </button>
+            </div>
+            <p id="design-slide-status" class="sr-only" aria-live="off">Now showing 10am</p>
+          </div>
+          <dialog id="design-lightbox" class="design-lightbox" aria-labelledby="design-lightbox-title">
+            <div class="design-lightbox-content">
+              <button id="design-lightbox-close" type="button" class="design-lightbox-close" aria-label="Close enlarged image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" stroke-width="2"></path></svg>
+              </button>
+              <img id="design-lightbox-image" src="" alt="">
+              <p id="design-lightbox-title"></p>
+            </div>
+          </dialog>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">Explore the full collection of design projects as each image appears in an automatic slideshow.</p>
+        </article>
+
+        <article id="content-creation" class="scroll-mt-28">
+          <div class="mb-8 max-w-2xl">
+            <p class="mb-3 text-xs font-bold uppercase tracking-widest text-brand-accent">Social &amp; Campaign Content</p>
+            <h2 class="text-4xl font-serif font-bold sm:text-5xl">Content Creation</h2>
+            <p class="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300">Social posts and campaign visuals created to help brands share their message.</p>
+          </div>
+          <div id="content-carousel" role="region" aria-roledescription="carousel" aria-label="Content creation video carousel">
+            <div class="design-carousel-stage content-carousel-stage">
+              <div id="content-carousel-track" class="design-carousel-track"></div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button id="content-next" type="button" aria-label="Show next content video" class="flex size-11 items-center justify-center rounded-full border border-gray-300 transition-colors hover:border-brand-accent hover:text-brand-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              </button>
+            </div>
+            <p id="content-slide-status" class="sr-only" aria-live="off"></p>
+          </div>
+          <dialog id="content-lightbox" class="design-lightbox" aria-labelledby="content-lightbox-title">
+            <div class="design-lightbox-content">
+              <button id="content-lightbox-close" type="button" class="design-lightbox-close" aria-label="Close video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" stroke-width="2"></path></svg>
+              </button>
+              <video id="content-lightbox-video" controls playsinline preload="metadata"></video>
+              <p id="content-lightbox-title"></p>
+            </div>
+          </dialog>
+        </article>
+
+        <article id="photography" class="grid scroll-mt-28 items-center gap-8 md:grid-cols-2 md:gap-14">
+          <img src="images/Photo.jpg" alt="Photography project" class="aspect-[3/4] w-full rounded-lg object-cover md:order-2" loading="lazy">
+          <div>
+            <p class="mb-3 text-xs font-bold uppercase tracking-widest text-brand-accent">Photography</p>
+            <h2 class="text-4xl font-serif font-bold sm:text-5xl">Photography</h2>
+          </div>
+        </article>
+
+        <article id="more" class="grid scroll-mt-28 items-center gap-8 md:grid-cols-2 md:gap-14">
+          <img src="images/more.jpg" alt="Photoshop design interface" class="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy">
+          <div>
+            <p class="mb-3 text-xs font-bold uppercase tracking-widest text-brand-accent">Other project types</p>
+            <h2 class="text-4xl font-serif font-bold sm:text-5xl">Many More</h2>
+            <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-base font-semibold sm:grid-cols-3 sm:text-lg">
+              <li><a href="#our-designs" class="transition-colors hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">Flyer design</a></li>
+              <li><a href="#our-designs" class="transition-colors hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">Poster design</a></li>
+              <li><a href="#our-designs" class="transition-colors hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">Logo design</a></li>
+              <li><a href="https://github.com/Eddie-byte-cmd?tab=repositories" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">Web design</a></li>
+              <li><a href="#our-designs" class="transition-colors hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">Art direction</a></li>
+            </ul>
+            <a href="index.html#portfolio" class="mt-8 inline-flex items-center border-b border-brand-accent pb-1 font-semibold hover:text-brand-accent">Back to portfolio</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+  <script src="theme.js"></script>
+  <script src="work.js"></script>
+</body>
+</html>

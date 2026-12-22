@@ -1,0 +1,11 @@
+.venv/
+.vscode/
+node_modules/
+.vercel/
+netlify/
+README.md
+package.json
+package-lock.json
+_config.yml
+tailwind.config.js
+tailwind.input.css

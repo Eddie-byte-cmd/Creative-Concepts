@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+node_modules/
+.vercel/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.CR2
