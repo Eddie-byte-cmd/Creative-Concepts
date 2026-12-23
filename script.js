@@ -179,13 +179,20 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const btn = contactForm.querySelector('button[type="submit"]');
       const originalText = btn.textContent;
+      const formSnapshot = Array.from(contactForm.elements, (control) => ({
+        control,
+        value: control.value,
+        checked: control.checked
+      }));
       const formData = new FormData(contactForm);
 
       btn.disabled = true;
       btn.textContent = 'Sending...';
-      contactFormStatus.textContent = '';
       contactFormStatus.classList.remove('text-green-600', 'dark:text-green-400', 'text-red-600', 'dark:text-red-400');
       formData.set('submittedAt', new Date().toISOString());
+      contactFormStatus.textContent = 'Your order has been received. We will be in touch soon.';
+      contactFormStatus.classList.add('text-green-600', 'dark:text-green-400');
+      contactForm.reset();
 
       try {
         if (!formspreeEndpoint) {
@@ -201,12 +208,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!response.ok) {
           throw new Error(`Order submission failed with status ${response.status}.`);
         }
-
-        contactFormStatus.textContent = 'Your order has been received. We will be in touch soon.';
-        contactFormStatus.classList.add('text-green-600', 'dark:text-green-400');
-        contactForm.reset();
       } catch (error) {
         console.error('Contact form submission failed:', error);
+        formSnapshot.forEach(({ control, value, checked }) => {
+          if ('value' in control) control.value = value;
+          if ('checked' in control) control.checked = checked;
+        });
+        updateProjectTypeSummary();
+        contactFormStatus.classList.remove('text-green-600', 'dark:text-green-400');
         contactFormStatus.textContent = 'We could not submit your order. Please try again or contact us by email.';
         contactFormStatus.classList.add('text-red-600', 'dark:text-red-400');
       } finally {
